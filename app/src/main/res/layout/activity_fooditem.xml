@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <EditText
+            android:id="@+id/searchEditText"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:hint="Enter food name"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/searchButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Search" />
+
+        <TextView
+            android:id="@+id/foodNameTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Name: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodServingSizeTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Serving Size: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodCaloriesTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calories: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodCarbsTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Carbs: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodProteinTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Protein: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodFatTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fat: N/A"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/foodSugarTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sugars: N/A"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/quantityEditText"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:hint="Quantity"
+            android:inputType="number"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center_horizontal" />
+
+        <Button
+            android:id="@+id/addToPlateButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add to Plate"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center_horizontal" />
+    </LinearLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
