@@ -1,5 +1,6 @@
 package com.example.plate_planner;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -13,6 +14,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        /**
+         * temporarily made the code open to calendar screen until login screen is completed.
+         * --Evelynn Donaldson
+         */
+
+        startActivity(new Intent(this, CalendarActivity.class));
+        finish();
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
