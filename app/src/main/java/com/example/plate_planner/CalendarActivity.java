@@ -51,5 +51,16 @@ public class CalendarActivity extends AppCompatActivity {
         controller.initialize();
     }
 
+    /**
+     * Called when the activity enters the resumed state. Override this so that
+     * when the user navigates back to the calendar screen we refresh the weekly calories
+     * total.
+     */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        controller.updateWeeklyCalories();
+    }
+
 
 }

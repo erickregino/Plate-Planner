@@ -61,21 +61,19 @@ public class CalendarController {
     }
 
     /**
-     * method stub
-     * TODO compute the total weekly calories from plateactivity when it is completed
-     *
-     * Currently displays placeholder "0 cal"
+     * Sums up the calories from all FoorItems in memory and displays
+     * "[total] cal". Called whenever you return to the calendar to refresh
+     * the total count.
      */
-    private void updateWeeklyCalories(){
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.DAY_OF_WEEK,calendar.getFirstDayOfWeek());
-        String weekStart = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(calendar.getTime());
-
-        calendar.add(Calendar.DAY_OF_WEEK,6);
-        String weekEnd = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(calendar.getTime());
-
-        //TODO: add data for calories from plate
+    public void updateWeeklyCalories(){
         weeklyValue.setText("0 cal");
+
+        int total = 0;
+        for (com.example.plate_planner.model.FoodItem fi
+                : com.example.plate_planner.model.FoodItem.getFoodItemList()) {
+            total += fi.getCalories();
+        }
+        weeklyValue.setText(total + " cal");
     }
 
 
