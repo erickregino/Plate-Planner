@@ -1,5 +1,6 @@
 package com.example.plate_planner;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -42,9 +43,17 @@ public class PlatePlanActivity extends AppCompatActivity {
         item3TextView         = findViewById(R.id.item3TextView);
         totalCaloriesTextView = findViewById(R.id.totalCaloriesTextView);
         Button backButton     = findViewById(R.id.backButton);
-
+        Button addFoodItemButton = findViewById(R.id.addFoodItemButton);
         backButton.setOnClickListener(v -> finish());
         plateContainer.post(this::updatePlateUI);
+
+
+        // Set OnClickListener for the new button
+        addFoodItemButton.setOnClickListener(v -> {
+            // Create an Intent to navigate to FoodItemActivity
+            Intent intent = new Intent(PlatePlanActivity.this, FoodItemActivity.class);
+            startActivity(intent);
+        });
     }
 
     /**
@@ -121,5 +130,10 @@ public class PlatePlanActivity extends AppCompatActivity {
 
         //Shows the total calories
         totalCaloriesTextView.setText("Total calories: " + totalCalories);
+    }
+
+    protected void onResume() {
+        super.onResume();
+        updatePlateUI();
     }
 }

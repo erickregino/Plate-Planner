@@ -15,7 +15,7 @@
 
         <activity android:name=".FoodItemActivity" />
         <activity android:name=".CalendarActivity"/>
-        <activity android:name=".PlateActivity"/>
+        <activity android:name=".PlatePlanActivity"/>
 
         <activity
             android:name=".MainActivity"

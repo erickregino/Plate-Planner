@@ -8,7 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plate_planner.CalendarActivity;
-import com.example.plate_planner.PlateActivity;
+import com.example.plate_planner.PlatePlanActivity;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -90,7 +90,7 @@ public class CalendarController {
                 public void onSelectedDayChange(CalendarView view, int year, int month, int dayOfMonth) {
                     String date = String.format("%04d-%02d-%02d", year, month+1, dayOfMonth);
                     Toast.makeText(activity, "Selected: " +date, Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(activity, PlateActivity.class);
+                    Intent intent = new Intent(activity, PlatePlanActivity.class);
                     intent.putExtra(CalendarActivity.EXTRA_SELECTED_DATE, date);
                     activity.startActivity(intent);
                 }
