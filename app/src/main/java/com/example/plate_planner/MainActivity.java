@@ -18,9 +18,12 @@ public class MainActivity extends AppCompatActivity {
         /**
          * temporarily made the code open to calendar screen until login screen is completed.
          * --Evelynn Donaldson
+         * Login code updated
+         * --Luis A
          */
 
-        startActivity(new Intent(this, CalendarActivity.class));
+        //startActivity(new Intent(this, CalendarActivity.class));
+        startActivity(new Intent(this, LoginActivity.class));
         finish();
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
