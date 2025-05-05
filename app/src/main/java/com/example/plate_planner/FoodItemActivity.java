@@ -33,6 +33,8 @@ public class FoodItemActivity extends AppCompatActivity {
         foodFatTextView = findViewById(R.id.foodFatTextView);
         foodSugarTextView = findViewById(R.id.foodSugarTextView);
 
+        String date = getIntent().getStringExtra(CalendarActivity.EXTRA_SELECTED_DATE);
+
         new FoodItemController(
                 this,
                 searchEditText,
@@ -45,7 +47,8 @@ public class FoodItemActivity extends AppCompatActivity {
                 foodCarbsTextView,
                 foodProteinTextView,
                 foodFatTextView,
-                foodSugarTextView
+                foodSugarTextView,
+                date
         );
     }
 }

@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plate_planner.model.FoodItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -28,9 +29,13 @@ public class PlatePlanActivity extends AppCompatActivity {
     private TextView item1TextView, item2TextView, item3TextView, totalCaloriesTextView;
     private final int FOOD_DP = 100;
 
+    private String selectedDate;
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_plateplan);
+
+        selectedDate = getIntent().getStringExtra(CalendarActivity.EXTRA_SELECTED_DATE);
 
         /**
          * Gets all of the views from the XML files
@@ -50,8 +55,11 @@ public class PlatePlanActivity extends AppCompatActivity {
         addItemButton.setOnClickListener(v -> {
             // Create an Intent to navigate to FoodItemActivity
             Intent intent = new Intent(PlatePlanActivity.this, FoodItemActivity.class);
+            intent.putExtra(CalendarActivity.EXTRA_SELECTED_DATE, selectedDate);
             startActivity(intent);
         });
+
+        plateContainer.post(this::updatePlateUI);
     }
 
     /**
@@ -62,8 +70,15 @@ public class PlatePlanActivity extends AppCompatActivity {
         plateContainer.removeAllViews();
 
         List<FoodItem> items = FoodItem.getFoodItemList();
-        int totalCalories = 0;
+
+        List<FoodItem> datedItems = new ArrayList<>();
         for (FoodItem f : items) {
+            if (selectedDate.equals(f.getDate())) {
+                datedItems.add(f);
+            }
+        }
+        int totalCalories = 0;
+        for (FoodItem f : datedItems) {
             totalCalories += f.getCalories();
         }
 
@@ -76,8 +91,8 @@ public class PlatePlanActivity extends AppCompatActivity {
 
         //Math for choosing food item placement
         int[] angles = { -90, 150, 30 };
-        for (int i = 0; i < 3 && i < items.size(); i++) {
-            FoodItem item = items.get(i);
+        for (int i = 0; i < 3 && i < datedItems.size(); i++) {
+            FoodItem item = datedItems.get(i);
             TextView foodView = new TextView(this);
             foodView.setText(item.getName());
             foodView.setBackgroundResource(R.drawable.item_circle_background);
@@ -118,9 +133,9 @@ public class PlatePlanActivity extends AppCompatActivity {
         }
 
         //Updates the items names
-        item1TextView.setText("Item 1 — " + (items.size() > 0 ? items.get(0).getName() : ""));
-        item2TextView.setText("Item 2 — " + (items.size() > 1 ? items.get(1).getName() : ""));
-        item3TextView.setText("Item 3 — " + (items.size() > 2 ? items.get(2).getName() : ""));
+        item1TextView.setText("Item 1 — " + (datedItems.size() > 0 ? datedItems.get(0).getName() : ""));
+        item2TextView.setText("Item 2 — " + (datedItems.size() > 1 ? datedItems.get(1).getName() : ""));
+        item3TextView.setText("Item 3 — " + (datedItems.size() > 2 ? datedItems.get(2).getName() : ""));
 
         //Shows the total calories
         totalCaloriesTextView.setText("Total calories: " + totalCalories);
