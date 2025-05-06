@@ -8,7 +8,7 @@ Plate Planner app is a user-friendly application designed to help you plan your 
 ## Key Features
 
 * **Log in Meals**: 
-* **Track Library**: 
+* **Track Calories**: 
 
 ## Installation
 
