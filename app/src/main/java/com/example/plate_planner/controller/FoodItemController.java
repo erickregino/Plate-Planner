@@ -22,8 +22,6 @@ public class FoodItemController implements View.OnClickListener {
 
     private FoodItem currentlyDisplayedFood;
 
-    private final String selectedDate;
-
     /**
      * Constructor to initialize UI components and set up listeners.
      *
@@ -39,15 +37,12 @@ public class FoodItemController implements View.OnClickListener {
      * @param foodProteinTextView    The TextView to display protein
      * @param foodFatTextView        The TextView to display fat
      * @param foodSugarTextView      The TextView to display sugars
-     * @param selectedDate        The String for calendar date
      */
-
-
     public FoodItemController(Context context,
                               EditText searchEditText, EditText quantityEditText, Button searchButton, Button addToPlateButton,
                               TextView foodNameTextView, TextView foodServingSizeTextView,
                               TextView foodCaloriesTextView, TextView foodCarbsTextView,
-                              TextView foodProteinTextView, TextView foodFatTextView, TextView foodSugarTextView, String selectedDate) {
+                              TextView foodProteinTextView, TextView foodFatTextView, TextView foodSugarTextView) {
         this.context = context;
         this.searchEditText = searchEditText;
         this.quantityEditText = quantityEditText;
@@ -60,7 +55,6 @@ public class FoodItemController implements View.OnClickListener {
         this.foodProteinTextView = foodProteinTextView;
         this.foodFatTextView = foodFatTextView;
         this.foodSugarTextView = foodSugarTextView;
-        this.selectedDate = selectedDate;
 
         this.searchButton.setOnClickListener(this);
         this.addToPlateButton.setOnClickListener(this);
@@ -116,10 +110,8 @@ public class FoodItemController implements View.OnClickListener {
                 Toast.makeText(context, "Invalid quantity. Using default quantity of 1.", Toast.LENGTH_SHORT).show();
             }
 
-
-            String date = selectedDate;
             // Scale the food item by the entered quantity
-            FoodItem scaledFood = currentlyDisplayedFood.scaleByQuantity(quantity, date);
+            FoodItem scaledFood = currentlyDisplayedFood.scaleByQuantity(quantity);
 
             // Add the scaled food item to the FoodItem model's static list
             FoodItem.addFoodItem(scaledFood);

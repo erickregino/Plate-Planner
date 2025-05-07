@@ -20,7 +20,6 @@ public class FoodItem {
     private double carbs;
     private double sugars;
     private int calories;
-    private final String date;
 
     // Static list to hold added food items
     private static List<FoodItem> foodItemList = new ArrayList<>();
@@ -36,7 +35,7 @@ public class FoodItem {
      * @param sugars      The amount of sugars in grams
      * @param calories    The number of calories
      */
-    public FoodItem(String name, String servingSize, double protein, double fat, double carbs, double sugars, int calories, String date) {
+    public FoodItem(String name, String servingSize, double protein, double fat, double carbs, double sugars, int calories) {
         this.name = name;
         this.servingSize = servingSize;
         this.protein = protein;
@@ -44,7 +43,6 @@ public class FoodItem {
         this.carbs = carbs;
         this.sugars = sugars;
         this.calories = calories;
-        this.date = date;
     }
 
     public String getName() {
@@ -73,10 +71,6 @@ public class FoodItem {
 
     public int getCalories() {
         return calories;
-    }
-
-    public String getDate() {
-        return date;
     }
 
     // Static Methods for Managing the Food Item List
@@ -130,7 +124,7 @@ public class FoodItem {
                         int calories = Integer.parseInt(data[6].trim());
 
                         if (name.equalsIgnoreCase(nameToFind)) {
-                            return new FoodItem(name, servingSize, protein, fat, carbs, sugars, calories,"");
+                            return new FoodItem(name, servingSize, protein, fat, carbs, sugars, calories);
                         }
                     } catch (NumberFormatException e) {
                         e.printStackTrace();
@@ -147,10 +141,9 @@ public class FoodItem {
      * Scales the nutritional values of the food item by a given quantity.
      *
      * @param quantity The quantity to scale by
-     * @param date The date to assign foodItem to
      * @return A new FoodItem object with scaled nutritional values
      */
-    public FoodItem scaleByQuantity(int quantity, String date) {
+    public FoodItem scaleByQuantity(int quantity) {
         return new FoodItem(
                 this.name,
                 this.servingSize + " x" + quantity,
@@ -158,8 +151,7 @@ public class FoodItem {
                 this.fat * quantity,
                 this.carbs * quantity,
                 this.sugars * quantity,
-                this.calories * quantity,
-                date
+                this.calories * quantity
         );
     }
 
