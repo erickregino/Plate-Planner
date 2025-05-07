@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
-import android.view.View;
 import android.view.animation.ScaleAnimation;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -15,10 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plate_planner.model.FoodItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * PlatePlanActivity allows users to take the food items from the FoodItemActivity and displays them along with their total calories
+ * PlatePlanActivity allows users to take the food items from the FoodItemActivity
+ * and displays them along with their total calories
  *
  * @author Erick Regino
  */
@@ -28,10 +29,13 @@ public class PlatePlanActivity extends AppCompatActivity {
     private TextView item1TextView, item2TextView, item3TextView, totalCaloriesTextView;
     private final int FOOD_DP = 100;
 
+    private String selectedDate;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_plateplan);
+
+        selectedDate = getIntent().getStringExtra(CalendarActivity.EXTRA_SELECTED_DATE);
 
         /**
          * Gets all of the views from the XML files
@@ -43,17 +47,19 @@ public class PlatePlanActivity extends AppCompatActivity {
         item3TextView         = findViewById(R.id.item3TextView);
         totalCaloriesTextView = findViewById(R.id.totalCaloriesTextView);
         Button backButton     = findViewById(R.id.backButton);
-        Button addFoodItemButton = findViewById(R.id.addFoodItemButton);
+        Button addItemButton  = findViewById(R.id.addItemButton);
+
         backButton.setOnClickListener(v -> finish());
         plateContainer.post(this::updatePlateUI);
-
-
         // Set OnClickListener for the new button
-        addFoodItemButton.setOnClickListener(v -> {
+        addItemButton.setOnClickListener(v -> {
             // Create an Intent to navigate to FoodItemActivity
             Intent intent = new Intent(PlatePlanActivity.this, FoodItemActivity.class);
+            intent.putExtra(CalendarActivity.EXTRA_SELECTED_DATE, selectedDate);
             startActivity(intent);
         });
+
+        plateContainer.post(this::updatePlateUI);
     }
 
     /**
@@ -61,12 +67,18 @@ public class PlatePlanActivity extends AppCompatActivity {
      *
      */
     private void updatePlateUI() {
-
         plateContainer.removeAllViews();
 
         List<FoodItem> items = FoodItem.getFoodItemList();
-        int totalCalories = 0;
+
+        List<FoodItem> datedItems = new ArrayList<>();
         for (FoodItem f : items) {
+            if (selectedDate.equals(f.getDate())) {
+                datedItems.add(f);
+            }
+        }
+        int totalCalories = 0;
+        for (FoodItem f : datedItems) {
             totalCalories += f.getCalories();
         }
 
@@ -77,11 +89,10 @@ public class PlatePlanActivity extends AppCompatActivity {
         int center  = platePx / 2;
         int radius  = (platePx - foodPx) / 2;
 
-
         //Math for choosing food item placement
         int[] angles = { -90, 150, 30 };
-        for (int i = 0; i < 3 && i < items.size(); i++) {
-            FoodItem item = items.get(i);
+        for (int i = 0; i < 3 && i < datedItems.size(); i++) {
+            FoodItem item = datedItems.get(i);
             TextView foodView = new TextView(this);
             foodView.setText(item.getName());
             foodView.setBackgroundResource(R.drawable.item_circle_background);
@@ -89,14 +100,12 @@ public class PlatePlanActivity extends AppCompatActivity {
             foodView.setTextColor(Color.WHITE);
 
             double rad = Math.toRadians(angles[i]);
-            int itemCenterX = center + (int)(radius * Math.cos(rad));
-            int itemCenterY = center + (int)(radius * Math.sin(rad));
+            int x = center + (int)(radius * Math.cos(rad)) - foodPx/2;
+            int y = center + (int)(radius * Math.sin(rad)) - foodPx/2;
 
-            int left = itemCenterX - (foodPx/2);
-            int top  = itemCenterY - (foodPx/2);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(foodPx, foodPx);
-            lp.leftMargin = left;
-            lp.topMargin  = top;
+            lp.leftMargin = x;
+            lp.topMargin  = y;
             foodView.setLayoutParams(lp);
 
             ScaleAnimation anim = new ScaleAnimation(
@@ -107,26 +116,26 @@ public class PlatePlanActivity extends AppCompatActivity {
             anim.setDuration(300);
             foodView.startAnimation(anim);
 
-
             //Conformation for removal of item dialog
             foodView.setOnClickListener(v ->
                     new AlertDialog.Builder(this)
                             .setTitle("Remove Item")
                             .setMessage("Remove " + item.getName() + " from your plate?")
-                            .setPositiveButton("Yes", (d,w) -> {
+                            .setPositiveButton("Yes", (d, w) -> {
                                 FoodItem.getFoodItemList().remove(item);
-                                updatePlateUI();  // rebuild
+                                updatePlateUI();
                             })
                             .setNegativeButton("No", null)
                             .show()
             );
+
             plateContainer.addView(foodView);
         }
 
         //Updates the items names
-        item1TextView.setText("Item 1 — " + (items.size()>0 ? items.get(0).getName() : ""));
-        item2TextView.setText("Item 2 — " + (items.size()>1 ? items.get(1).getName() : ""));
-        item3TextView.setText("Item 3 — " + (items.size()>2 ? items.get(2).getName() : ""));
+        item1TextView.setText("Item 1 — " + (datedItems.size() > 0 ? datedItems.get(0).getName() : ""));
+        item2TextView.setText("Item 2 — " + (datedItems.size() > 1 ? datedItems.get(1).getName() : ""));
+        item3TextView.setText("Item 3 — " + (datedItems.size() > 2 ? datedItems.get(2).getName() : ""));
 
         //Shows the total calories
         totalCaloriesTextView.setText("Total calories: " + totalCalories);
