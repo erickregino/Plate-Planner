@@ -18,7 +18,10 @@ Plate Planner app is a user-friendly application designed to help you plan your 
 
 1. Launch the app on your Android device.
 2. Sign up or log in with your account.
-3. 
+3. Select a date from the calendar
+4. Add your food item and select the quantity
+5. Repeat steps 3 and 4 for other days of the week
+6. See the total calories eaten for the week
 
 ## Contribution
 These are all the people who work on this project (The Meal Crew):
