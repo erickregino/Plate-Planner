@@ -45,9 +45,22 @@ public class CalendarActivity extends AppCompatActivity {
         //Today's Date Header
         TextView todayDate = findViewById(R.id.todayDate);
         TextView weeklyValue = findViewById(R.id.weeklyValue);
+        TextView weeklyCarbsView = findViewById(R.id.weeklyCarbs);
+        TextView weeklyProteinView = findViewById(R.id.weeklyProtein);
+        TextView weeklyFatsView = findViewById(R.id.weeklyFat);
+        TextView weeklySugarsView = findViewById(R.id.weeklySugars);
         CalendarView cv = findViewById(R.id.calendarView);
 
-        controller = new CalendarController(this, todayDate,weeklyValue,cv);
+        controller = new CalendarController(
+                this,
+                todayDate,
+                weeklyValue,
+                cv,
+                weeklyCarbsView,
+                weeklyProteinView,
+                weeklyFatsView,
+                weeklySugarsView
+        );
         controller.initialize();
     }
 

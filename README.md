@@ -12,7 +12,10 @@ Plate Planner app is a user-friendly application designed to help you plan your 
 * **Check nutritional value**
   
 ## Installation
-
+* Clone the repository: git clone https://github.com/UTSACS3443-Spring25/Plate-Planner.git
+* Open the project in Android Studio
+* Allow Gradle to sync and finish indexing
+* Build and launch the app on an emulator or connected device
 
 ## Usage
 

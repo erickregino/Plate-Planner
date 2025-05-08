@@ -6,6 +6,17 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BACK"
+        android:textAllCaps="true"
+        android:background="@drawable/round_button"
+        android:backgroundTint="@color/primary"
+        android:textColor="@android:color/white"
+        android:layout_gravity="start"/>
+
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -20,7 +31,7 @@
         <EditText
             android:id="@+id/searchEditText"
             android:layout_width="300dp"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:hint="Enter food name"
             android:inputType="text" />
 
@@ -29,6 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:background="@drawable/round_button"
             android:text="Search" />
 
         <TextView
@@ -84,7 +96,7 @@
         <EditText
             android:id="@+id/quantityEditText"
             android:layout_width="150dp"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:hint="Quantity"
             android:inputType="number"
             android:layout_marginTop="16dp"
@@ -96,6 +108,7 @@
             android:layout_height="wrap_content"
             android:text="Add to Plate"
             android:layout_marginTop="16dp"
+            android:background="@drawable/round_button"
             android:layout_gravity="center_horizontal" />
     </LinearLayout>
 
