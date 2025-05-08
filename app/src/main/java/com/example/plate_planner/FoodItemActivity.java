@@ -20,6 +20,9 @@ public class FoodItemActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_fooditem);
 
+        Button backButton = findViewById(R.id.backButton);
+        backButton.setOnClickListener(v -> finish());
+
         searchEditText = findViewById(R.id.searchEditText);
         quantityEditText = findViewById(R.id.quantityEditText);
         searchButton = findViewById(R.id.searchButton);

@@ -1,17 +1,29 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Widget.PlatePlanner.TextView" parent="Widget.MaterialComponents.TextView">
+        <!-- Force every TextView that uses the default style to be black -->
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
     <!-- Base application theme -->
     <style name="Theme.PlatePlanner" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
         <!-- Primary colors -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary2</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnSecondary">@color/black</item>
 
         <!-- Background -->
         <item name="android:windowBackground">@color/white</item>
 
         <!-- Status bar / system -->
-        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/primary</item>
+
+        <item name="android:actionBarSize">@dimen/action_bar_height</item>
+        <item name="actionBarSize">@dimen/action_bar_height</item>
+
+        <!-- make all textviews default black-->
+        <item name="android:textViewStyle">@style/Widget.PlatePlanner.TextView</item>
     </style>
 </resources>

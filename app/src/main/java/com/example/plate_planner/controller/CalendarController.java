@@ -9,7 +9,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plate_planner.CalendarActivity;
 import com.example.plate_planner.PlatePlanActivity;
+import com.example.plate_planner.model.FoodItem;
 
+
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -17,7 +20,6 @@ import java.util.Locale;
 
 /**
  * All non-UI logic for CalendarActivity. Displays header,
- * TODO display computed weekly-calories summary after plateactivity is completed
  * Handles calendarview taps to launch plateactivity.
  */
 
@@ -26,6 +28,10 @@ public class CalendarController {
     private final TextView todayDate;
     private final TextView weeklyValue;
     private final CalendarView calendarView;
+    private final TextView weeklyCarbsView;
+    private final TextView weeklyProteinView;
+    private final TextView weeklyFatsView;
+    private final TextView weeklySugarsView;
 
 
     /**
@@ -34,12 +40,20 @@ public class CalendarController {
      * @param todayDateView
      * @param weeklyValueView
      * @param calendarView
+     * @param weeklyCarbsView
+     * @param weeklyProteinView
+     * @param weeklyFatsView
+     * @param weeklySugarsView
      */
-    public CalendarController(AppCompatActivity activity, TextView todayDateView, TextView weeklyValueView, CalendarView calendarView) {
+    public CalendarController(AppCompatActivity activity, TextView todayDateView, TextView weeklyValueView, CalendarView calendarView, TextView weeklyCarbsView, TextView weeklyProteinView, TextView weeklyFatsView, TextView weeklySugarsView) {
         this.activity = activity;
         this.todayDate = todayDateView;
         this.weeklyValue = weeklyValueView;
         this.calendarView = calendarView;
+        this.weeklyCarbsView = weeklyCarbsView;
+        this.weeklyProteinView = weeklyProteinView;
+        this.weeklyFatsView = weeklyFatsView;
+        this.weeklySugarsView = weeklySugarsView;
     }
 
     /**
@@ -66,14 +80,41 @@ public class CalendarController {
      * the total count.
      */
     public void updateWeeklyCalories(){
-        weeklyValue.setText("0 cal");
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.DAY_OF_WEEK, cal.getFirstDayOfWeek());
+        Date start = cal.getTime();
+        cal.add(Calendar.DAY_OF_WEEK,6);
+        Date end = cal.getTime();
 
-        int total = 0;
-        for (com.example.plate_planner.model.FoodItem fi
-                : com.example.plate_planner.model.FoodItem.getFoodItemList()) {
-            total += fi.getCalories();
+        int totalCal = 0;
+        double totalP = 0;
+        double totalC = 0;
+        double totalF = 0;
+        double totalS = 0;
+
+        for (FoodItem fi : FoodItem.getFoodItemList()){
+            try{
+                Date d = fmt.parse(fi.getDate());
+                if(d!=null && !d.before(start) && !d.after(end)){
+                    totalCal += fi.getCalories();
+                    totalP += fi.getProtein();
+                    totalC += fi.getCarbs();
+                    totalF += fi.getFat();
+                    totalS += fi.getSugars();
+                }
+            } catch (ParseException e){
+
+            }
         }
-        weeklyValue.setText(total + " cal");
+
+        weeklyValue.setText(String.format(Locale.getDefault(), "Calories: %d", totalCal));
+        weeklyCarbsView.setText(String.format(Locale.getDefault(), "Carbs: %.2f g", totalC));
+        weeklyProteinView.setText(String.format(Locale.getDefault(), "Protein: %.2f g", totalP));
+        weeklyFatsView.setText(String.format(Locale.getDefault(), "Fats: %.2f g", totalF));
+        weeklySugarsView.setText(String.format(Locale.getDefault(), "Sugars: %.2f g", totalS));
+
+
     }
 
 
@@ -85,13 +126,12 @@ public class CalendarController {
     private void dateSelection(){
         calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener(){
             @Override
-                public void onSelectedDayChange(CalendarView view, int year, int month, int dayOfMonth) {
-                    String date = String.format("%04d-%02d-%02d", year, month+1, dayOfMonth);
-                    Toast.makeText(activity, "Selected: " +date, Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(activity, PlatePlanActivity.class);
-                    intent.putExtra(CalendarActivity.EXTRA_SELECTED_DATE, date);
-                    activity.startActivity(intent);
-                }
+            public void onSelectedDayChange(CalendarView view, int year, int month, int dayOfMonth) {
+                String date = String.format("%04d-%02d-%02d", year, month+1, dayOfMonth);
+                Intent intent = new Intent(activity, PlatePlanActivity.class);
+                intent.putExtra(CalendarActivity.EXTRA_SELECTED_DATE, date);
+                activity.startActivity(intent);
+            }
         });
     }
 }
